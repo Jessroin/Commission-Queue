@@ -9,11 +9,11 @@
 <style id="css">
 /* Style follows 潔諾 Jessroin site: pale pink dotted ground, cocoa outlines, pill buttons with berry under-shadow, rounded white cards. */
 :root{
-  --berry:#C2456B; --pink:#FFC2D1; --pink-deep:#FF8FAB; --blush:#FFE6EC; --paper:#FFF4F7; --card:#FFFFFF;
+  --berry:#B23A62; --pink:#FFC2D1; --pink-deep:#FF8FAB; --blush:#FFE6EC; --paper:#FFF4F7; --card:#FFFFFF;
   --butter:#FFE8A3; --butter-soft:#FFF4CC; --sky:#BFE6F7; --sky-soft:#DDF1FB;
-  --ink:#5A2E3E; --muted:#94697A; --line:#F6CFDA;
+  --ink:#5A2E3E; --muted:#86596B; --line:#F6CFDA;
   --sweet:var(--pink-deep);
-  --ok:#2F6E8C; --warn:#8A6410; --bad:#C2456B;
+  --ok:#2F6E8C; --warn:#6E4F0B; --bad:#B23A62;
   --edge:1.5px solid var(--ink);
   --soft:0 14px 34px rgba(245,138,166,.22);
   --display:"Zen Maru Gothic","jf-openhuninn-2.0","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
@@ -194,7 +194,7 @@ a.link{color:var(--berry)}
 .f input:not([type="checkbox"]),.f select,.f textarea{width:100%;min-width:0;max-width:100%}
 .f.full{grid-column:1/-1}
 .f label,.f .lbl{font-size:14px;color:var(--muted)}
-.f input,.f select,.f textarea,.login input{border:1.5px solid var(--pink-deep);border-radius:12px;padding:8px 12px;background:#fff}
+.f input,.f select,.f textarea,.login input{border:1.5px solid var(--berry);border-radius:12px;padding:8px 12px;background:#fff}
 .f textarea{min-height:64px;resize:vertical}
 fieldset{min-width:0;min-inline-size:0;border:1.5px dashed var(--pink-deep);border-radius:var(--r2);padding:10px 14px 14px;margin:0;display:flex;flex-direction:column;gap:8px}
 legend{font-size:14px;color:var(--berry);font-weight:700;padding:0 6px}
@@ -205,14 +205,14 @@ legend{font-size:14px;color:var(--berry);font-weight:700;padding:0 6px}
 .calc{font-size:14px;color:var(--muted)}
 .lines-empty{align-self:center;text-align:center;font-size:13px;color:var(--muted);border:1px dashed var(--pink-deep);border-radius:999px;padding:4px 16px;background:#fff;max-width:100%}
 .notice{background:var(--butter-soft);border:1px solid var(--butter);border-radius:14px;padding:10px 14px;font-size:14px}
-textarea.io{width:100%;min-height:180px;font-family:ui-monospace,monospace;font-size:12px;border:1.5px solid var(--pink-deep);border-radius:12px;padding:8px;background:#fff}
+textarea.io{width:100%;min-height:180px;font-family:ui-monospace,monospace;font-size:12px;border:1.5px solid var(--berry);border-radius:12px;padding:8px;background:#fff}
 table.lines td,table.lines th{padding:6px 8px}
-table.lines input,.f table.lines input{width:84px;border:1px solid var(--pink-deep);border-radius:8px;padding:4px 6px}
+table.lines input,.f table.lines input{width:84px;border:1px solid var(--berry);border-radius:8px;padding:4px 6px}
 table.lines .ln-q,.f table.lines .ln-q{width:56px}
 /* date picker */
 .dpw{position:relative;display:flex}
 .dpw input{flex:1;min-width:0;border-top-right-radius:0!important;border-bottom-right-radius:0!important}
-.dpb{border:1.5px solid var(--pink-deep);border-left:none;background:var(--blush);color:var(--berry);border-radius:0 12px 12px 0;padding:0 10px;cursor:pointer;display:flex;align-items:center}
+.dpb{border:1.5px solid var(--berry);border-left:none;background:var(--blush);color:var(--berry);border-radius:0 12px 12px 0;padding:0 10px;cursor:pointer;display:flex;align-items:center}
 .dpb:hover{background:var(--pink)}
 .dpop{position:absolute;top:calc(100% + 4px);left:0;z-index:30;background:#fff;border:var(--edge);border-radius:16px;box-shadow:var(--soft);padding:10px;width:264px}
 .dpop .dph{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-weight:700;color:var(--berry)}
@@ -246,10 +246,13 @@ form[data-kind="template"] .only-normal,form:not([data-kind="template"]) .only-t
 .ccard{display:flex;flex-direction:column;gap:6px}
 button.ccard{font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%}
 button.ccard:hover{transform:translateY(-1px)}
-.ccard h3{margin:0}
+.ccard .cname{margin:0;font-size:18px;font-weight:700;color:var(--ink)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.req{color:var(--berry);font-size:13px;margin-left:4px}
 .clist{margin:4px 0 0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:4px;font-size:14px}
 .inc{font-size:13px;color:var(--muted);min-width:130px}
 .chip.block{background:var(--berry);color:#fff}
+.bl-f{display:flex;flex-direction:column;gap:2px;font-size:13px;color:var(--ink)}
 .blist{list-style:none;padding:0;display:flex;flex-direction:column;gap:6px}
 .blist li{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-bottom:1px dashed var(--line);padding-bottom:6px}
 .refund{background:var(--blush);border-radius:var(--r2);padding:8px 12px;font-size:14px}
@@ -385,7 +388,7 @@ function ghPanel(){var g=(S.settings&&S.settings.gh)||{owner:'jessroin',repo:'',
   '<div class="form">'+f('gh-owner','GitHub 帳號','<input id="gh-owner" value="'+esc(g.owner)+'">')+f('gh-repo','Repository 名稱','<input id="gh-repo" value="'+esc(g.repo)+'" placeholder="例：Jessroin-Commission-Queue">')+
   f('gh-branch','分支','<input id="gh-branch" value="'+esc(g.branch||'main')+'">')+f('gh-token','存取權杖（Fine-grained token）','<input id="gh-token" type="password" autocomplete="off" value="'+esc(g.token)+'" placeholder="github_pat_…">')+
   f('gh-exp','權杖到期日（到期前 14 天會提醒）',dateIn('gh-exp',g.expires||''))+'</div>'+
-  '<div class="row"><button class="btn primary" data-act="ghsave">儲存並測試連線</button>'+(gh()?'<button class="btn ghost" data-act="ghoff">取消自動更新</button>':'')+'<span class="calc" id="ghmsg">'+esc(ghState)+'</span></div></section>';}
+  '<div class="row"><button class="btn primary" data-act="ghsave">儲存並測試連線</button>'+(gh()?'<button class="btn ghost" data-act="ghoff">取消自動更新</button>':'')+'<span class="calc" id="ghmsg" role="status">'+esc(ghState)+'</span></div></section>';}
 var S=null, KEY=null, viewing=null, loginErr='', loginBusy=false;
 function unlocked(){return !!S;}
 /* ---------- 後台加密：資料以密碼加密 (PBKDF2 + AES-GCM)，頁面原始碼裡沒有明文資料或密碼 ---------- */
@@ -486,7 +489,7 @@ function shell(inner){
   function tab(id,t){return '<a href="#'+id+'"'+(v===id?' aria-current="page"':'')+'>'+t+'</a>';}
   var nav=(unlocked()?tab('progress','委託進度')+tab('board','進度看板')+tab('orders','委託管理')+tab('history','歷史紀錄')+tab('clients','客戶檔案')+tab('sched','檔期公告')+'<a href="#progress" data-act="logout" class="lock">登出</a>':'<a class="btn small primary contact" href="https://jessroin.github.io/Jessroin-Commission-Website/" target="_blank" rel="noopener">聯絡潔諾</a><a href="#login" class="lock"'+(v==='login'?' aria-current="page"':'')+'>後台登入</a>');
   return '<header class="top"><div class="top-in"><a class="brand" href="#progress">潔諾 Jessroin'+(unlocked()?'<small>後台</small>':'')+'</a>'+
-    '<nav class="tabs">'+nav+'</nav>'+(unlocked()?'<span class="save" id="save" aria-live="polite">'+esc(saveState)+'</span>':'')+'</div></header><main>'+syncBar()+inner+'</main>'+
+    '<nav class="tabs">'+nav+'</nav>'+(unlocked()?'<span class="save" id="save" aria-live="polite">'+esc(saveState)+'</span>':'')+'</div></header><main><h1 class="sr-only">潔諾的委託排單</h1>'+syncBar()+inner+'</main>'+
     '<footer class="foot">'+(v==='progress'?'<div class="foot-note"><p><span>這裡的排單是手動更新的!</span><span>如果你已經付了訂金，但名字還沒出現在這裡，請耐心等候，我會盡快更新。</span></p></div>':'')+'<div>潔諾 Jessroin・委託進度'+(PUB.updated?'・最後更新 '+esc(PUB.updated.replace(/-/g,'/')):'')+'</div></footer>';
 }
 
@@ -540,7 +543,7 @@ function adminBoard(){
       h+='<div class="card has-open '+urgency(o)+'">'+
         '<button type="button" class="who card-open" data-edit="'+o.id+'" aria-label="編輯 '+esc(o.client)+' 的委託">'+esc(o.client)+'</button>'+
         '<div class="calc" style="font-size:13px">'+esc(o.item)+'</div>'+
-        '<div class="calc" style="font-size:13px">'+(o.due?'預計 '+esc(o.due.replace(/-/g,'/'))+' 交稿':'預計交稿日未定')+'</div>'+
+        '<div class="calc" style="font-size:13px">'+(o.due?'預計 '+esc(o.due.replace(/-/g,'/'))+' 交稿':'預計交稿日未定')+(urgency(o)?' '+dueChip(o):'')+'</div>'+
         '<div class="row" style="gap:6px">'+btn+'</div></div>';
     });
     h+='</div>';
@@ -583,7 +586,7 @@ function gantt(A){
     var o=it.o, s=it.st||new Date(it.en.getTime()-14*864e5);
     var w=((it.en-s)/span*100);
     h+='<div class="g-row"><div class="g-name">'+esc(o.client)+'<small>'+esc(o.item)+'</small></div><div class="g-track">'+
-      '<div class="g-bar'+(it.est?' est':'')+'" style="left:'+x(s)+';width:'+Math.max(w,1.5).toFixed(2)+'%" title="'+Math.round(prog(o)*100)+'% 完成"><div class="g-fill" style="width:'+Math.round(prog(o)*100)+'%"></div></div>'+
+      '<div class="g-bar'+(it.est?' est':'')+'" style="left:'+x(s)+';width:'+Math.max(w,1.5).toFixed(2)+'%" title="'+Math.round(prog(o)*100)+'% 完成"><div class="g-fill" style="width:'+Math.round(prog(o)*100)+'%"></div><span class="sr-only">完成 '+Math.round(prog(o)*100)+'%</span></div>'+
       '<div class="g-end" style="left:'+x(it.en)+';background:'+(it.en<t?'var(--bad)':'var(--berry)')+'"></div></div></div>';
   });
   h+='<div class="g-today" style="left:calc(160px + (100% - 160px) * '+((t-min)/span).toFixed(4)+')"><span>今天</span></div></div></div>';
@@ -625,8 +628,8 @@ function table(list,manage){
   list.forEach(function(o){
     var nd=doneCount(o);
     var stepBtns=manage?'<div class="mini"><span class="btns">'+o.stages.map(function(s,i){var on=i<nd,nx=i===nd,undo=i===nd-1;
-      return '<button class="'+(on?'on':'')+(nx?' next':'')+'" data-stage="'+o.id+'|'+i+'" title="'+SN[s]+(nx?'：按一下標記完成':undo?'：按一下取消完成':'')+'"'+(nx||undo?'':' disabled')+' aria-pressed="'+on+'">'+s+'</button>';}).join('')+'</span><span class="pct num">'+Math.round(prog(o)*100)+'%</span></div>':'<span class="pct num" style="margin:0">'+Math.round(prog(o)*100)+'%</span>';
-    var c=o.contact&&/^https?:/.test(o.contact)?' <a class="link" href="'+esc(o.contact)+'" target="_blank" rel="noopener" title="聯絡">↗</a>':'';
+      return '<button class="'+(on?'on':'')+(nx?' next':'')+'" data-stage="'+o.id+'|'+i+'" title="'+SN[s]+(nx?'：按一下標記完成':undo?'：按一下取消完成':'')+'"'+(nx||undo?'':' disabled')+' aria-label="'+SN[s]+'" aria-pressed="'+on+'">'+s+'</button>';}).join('')+'</span><span class="pct num">'+Math.round(prog(o)*100)+'%</span></div>':'<span class="pct num" style="margin:0">'+Math.round(prog(o)*100)+'%</span>';
+    var c=o.contact&&/^https?:/.test(o.contact)?' <a class="link" href="'+esc(o.contact)+'" target="_blank" rel="noopener" title="聯絡" aria-label="聯絡 '+esc(o.client)+'（開新分頁）">↗</a>':'';
     h+='<tr><td data-l="委託人" class="c-who"><b>'+esc(o.client)+'</b>'+c+'</td><td data-l="項目" class="wrap">'+kindChip(o)+esc(o.item)+(o.note?'<div style="font-size:12px;color:var(--muted)">'+esc(o.note)+'</div>':'')+'</td><td data-l="授權範圍">'+licChip(o.license)+'</td><td data-l="費用" class="right num">'+money(o.price)+'</td>'+
       (o.kind==='template'?'<td colspan="2" data-l="全款"><button class="toggle" data-tog="'+o.id+'|full"><span class="chip '+(o.balancePaid?'paid':'unpaid')+'">全款 '+money(o.price)+' '+(o.balancePaid?'✓':'未付')+'</span></button></td>':
       '<td data-l="訂金"><button class="toggle" data-tog="'+o.id+'|depositPaid">'+'<span class="chip '+(o.depositPaid?'paid':'unpaid')+'">'+money(depAmt(o))+' '+(o.depositPaid?'✓':'未付')+'</span></button></td>'+
@@ -640,7 +643,7 @@ function ioPanel(){
   return '<section class="panel" style="display:flex;flex-direction:column;gap:10px"><h3>備份／匯入</h3>'+
   '<p class="notice" style="margin:0">「複製備份」會把全部委託資料（JSON）複製到剪貼簿，可貼到記事本保存。要還原時，把備份貼進下面的欄位按「匯入並取代」。</p>'+
   '<textarea class="io" id="io" placeholder="貼上備份 JSON"></textarea>'+
-  '<div class="row"><button class="btn" data-act="copy">複製備份</button><button class="btn" data-act="csv">複製成 CSV（可貼到 Excel）</button><button class="btn danger" data-act="import">匯入並取代</button><span class="calc" id="iomsg"></span></div></section>';
+  '<div class="row"><button class="btn" data-act="copy">複製備份</button><button class="btn" data-act="csv">複製成 CSV（可貼到 Excel）</button><button class="btn danger" data-act="import">匯入並取代</button><span class="calc" id="iomsg" role="status"></span></div></section>';
 }
 
 function historyView(){
@@ -663,7 +666,7 @@ function historyView(){
     (missc?'<div class="calc">另有 '+missc+' 件（'+money(miss)+'）沒有記錄月份，只計入全年總額</div>':'')+'</section>';
   var q=histQ.trim().toLowerCase();
   var list=Y.filter(function(o){return (!histMonth||mon(o)===histMonth)&&o.status!=='cancel'||(!histMonth&&o.status==='cancel');}).filter(function(o){return !q||(o.client+' '+o.item+' '+o.license).toLowerCase().indexOf(q)>=0;}).sort(function(a,b){return (parseInt(a.slot,10)||99)-(parseInt(b.slot,10)||99)||((a.orderDate||'')<(b.orderDate||'')?-1:1);});
-  h+='<div class="row spread"><h3>'+histYear+' 年'+(histMonth?' '+histMonth+'月':'全部')+'委託（'+list.length+'）</h3><input class="search" id="hq" type="search" placeholder="搜尋委託人或項目" value="'+esc(histQ)+'"></div>'+table(list,false);
+  h+='<div class="row spread"><h3>'+histYear+' 年'+(histMonth?' '+histMonth+'月':'全部')+'委託（'+list.length+'）</h3><input class="search" id="hq" type="search" aria-label="搜尋委託人或項目" placeholder="搜尋委託人或項目" value="'+esc(histQ)+'"></div>'+table(list,false);
   return h;
 }
 
@@ -677,8 +680,8 @@ function modal(o){
   return '<div class="scrim" id="scrim"><form class="modal" id="mform" data-kind="'+(o.kind||'')+'" role="dialog" aria-modal="true" aria-labelledby="mt">'+
   '<div class="row spread"><h2 id="mt">'+(isNew?'新增委託':'編輯委託')+'</h2><button type="button" class="btn ghost small" data-act="close">關閉</button></div>'+
   '<div class="form">'+
-   f('client','委託人','<input id="client" name="client" required value="'+esc(o.client)+'">')+
-   f('item','委託項目','<input id="item" name="item" required placeholder="例：全身/立繪, QQ人" value="'+esc(o.item)+'">')+
+   f('client','委託人<span class="req">（必填）</span>','<input id="client" name="client" required value="'+esc(o.client)+'">')+
+   f('item','委託項目<span class="req">（必填）</span>','<input id="item" name="item" required placeholder="例：全身/立繪, QQ人" value="'+esc(o.item)+'">')+
    f('kind','委託類型','<select id="kind" name="kind"><option value="">一般委託（訂金 20%＋尾款 80%）</option><option value="vtuber"'+(o.kind==='vtuber'?' selected':'')+'>V皮（訂金 20%＋尾款 80%）</option><option value="template"'+(o.kind==='template'?' selected':'')+'>模板（一次付清全款）</option></select>',true)+
    pricing(o,lic)+
    '<fieldset class="f full"><legend>付款</legend>'+
@@ -744,20 +747,21 @@ function dateIn(id,val){return '<div class="dpw"><input id="'+id+'" name="'+id+'
 function normDate(s){s=String(s||'').trim();var m=s.match(/^(\d{4})\D?(\d{1,2})\D?(\d{1,2})$/);if(!m)return '';var d=new Date(+m[1],+m[2]-1,+m[3]);return isNaN(d)||d.getMonth()!==+m[2]-1?'':iso(d);}
 var dp=null;
 function dpClose(){var p=document.querySelector('.dpop');if(p)p.remove();dp=null;}
-function dpShow(id){dpClose();var inp=document.getElementById(id);if(!inp)return;var d=pd(normDate(inp.value))||today();dp={id:id,y:d.getFullYear(),m:d.getMonth()};dpDraw();}
-function dpDraw(){
+function dpShow(id){dpClose();var inp=document.getElementById(id);if(!inp)return;var d=pd(normDate(inp.value))||today();dp={id:id,y:d.getFullYear(),m:d.getMonth()};dpDraw('.sel');}
+function dpDraw(focusIn){
   var old=document.querySelector('.dpop');if(old)old.remove();
   var inp=document.getElementById(dp.id),sel=normDate(inp.value),td=iso(today());
   var first=new Date(dp.y,dp.m,1).getDay(),n=new Date(dp.y,dp.m+1,0).getDate(),h='';
   for(var i=0;i<first;i++)h+='<i></i>';
-  for(var d=1;d<=n;d++){var v=iso(new Date(dp.y,dp.m,d));h+='<button type="button" data-dpday="'+v+'" class="'+(v===sel?'sel':'')+(v===td?' td':'')+'">'+d+'</button>';}
+  for(var d=1;d<=n;d++){var v=iso(new Date(dp.y,dp.m,d));h+='<button type="button" data-dpday="'+v+'" class="'+(v===sel?'sel':'')+(v===td?' td':'')+'" aria-label="'+dp.y+'年'+(dp.m+1)+'月'+d+'日'+(v===td?'（今天）':'')+'"'+(v===sel?' aria-pressed="true"':'')+'>'+d+'</button>';}
   var el=document.createElement('div');el.className='dpop';el.setAttribute('role','dialog');el.setAttribute('aria-label','選擇日期');
   el.innerHTML='<div class="dph"><button type="button" data-dpnav="-1" aria-label="上個月">‹</button><span>'+dp.y+' 年 '+(dp.m+1)+' 月</span><button type="button" data-dpnav="1" aria-label="下個月">›</button></div>'+
     '<div class="dpg">'+['日','一','二','三','四','五','六'].map(function(w){return '<span>'+w+'</span>';}).join('')+h+'</div>'+
     '<div class="dpf"><button type="button" data-dpday="'+td+'">今天</button><button type="button" data-dpclr="1">清除</button></div>';
   inp.parentNode.appendChild(el);
+  if(focusIn){var t=el.querySelector(focusIn)||el.querySelector('.sel')||el.querySelector('.td')||el.querySelector('[data-dpday]');if(t)t.focus();}
 }
-function dpSet(v){var inp=document.getElementById(dp.id);inp.value=v;inp.dispatchEvent(new Event('input',{bubbles:true}));dpClose();}
+function dpSet(v){var inp=document.getElementById(dp.id);inp.value=v;inp.dispatchEvent(new Event('input',{bubbles:true}));dpClose();inp.focus();}
 function f(id,l,ctl,full){return '<div class="f'+(full?' full':'')+'"><label for="'+id+'">'+l+'</label>'+ctl+'</div>';}
 function blank(){var t=today();return {id:'',kind:'',lines:[],extra:0,people:1,duo:false,rush:false,autoPrice:false,year:t.getFullYear(),client:'',item:'',license:'非商業',slot:(t.getMonth()+2>12?1:t.getMonth()+2)+'月',orderDate:iso(t),due:'',delivered:'',price:0,deposit:0,depositPaid:false,depositDate:'',balancePaid:false,balanceDate:'',stages:['構','草','線','完'],done:[],status:'active',contact:'',note:''};}
 function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
@@ -802,7 +806,7 @@ function schedView(){
   rows.forEach(function(r){
     function b(st,t){return '<button class="btn small'+(r.state===st?' primary':' ghost')+'" aria-pressed="'+(r.state===st)+'" data-sched="'+r.ym+'|'+st+'">'+t+'</button>';}
     h+='<div class="row spread" style="gap:10px;flex-wrap:wrap"><b style="min-width:90px">'+esc(ymLabel(r.ym))+'</b><div class="row" style="gap:6px">'+b('open','開放')+b('full','已滿')+b('hide','不顯示')+'</div>'+
-      '<input class="schednote" data-ym="'+r.ym+'" placeholder="備註（選填，例：剩 2 名）" value="'+esc(r.note||'')+'" style="flex:1;min-width:160px">'+
+      '<input class="schednote" data-ym="'+r.ym+'" aria-label="'+esc(ymLabel(r.ym))+' 備註" placeholder="備註（選填，例：剩 2 名）" value="'+esc(r.note||'')+'" style="flex:1;min-width:160px">'+
       (function(m){return '<span class="inc">'+(m.n?m.n+' 件・預估 '+money(m.sum):'還沒有委託')+'</span>';})(monthIncome(r.ym))+'</div>';
   });
   var un=S.orders.filter(function(o){return o.status==='active'&&!parseInt(o.slot,10);});
@@ -824,18 +828,18 @@ function blockView(){
   var B=S.blocks||[];
   return '<section class="panel" style="margin-top:18px"><h3>黑名單 <small class="calc">送出委託時遇到同名或同聯絡方式會提醒你</small></h3>'+
     (B.length?'<ul class="blist">'+B.map(function(b){return '<li><b>'+esc(b.name)+'</b>'+(b.contact?'<span class="calc">'+esc(b.contact)+'</span>':'')+'<span>'+esc(b.reason||'')+'</span><span class="calc">'+esc((b.date||'').replace(/-/g,'/'))+'</span><button class="btn small ghost" data-act="bdel" data-id="'+esc(b.id)+'" style="margin-left:auto">移除</button></li>';}).join('')+'</ul>':'<div class="calc">目前沒有</div>')+
-    '<div class="row" style="gap:8px;flex-wrap:wrap;margin-top:10px"><input id="b_name" placeholder="名字" aria-label="黑名單名字" style="width:140px"><input id="b_contact" placeholder="聯絡方式（選填）" aria-label="黑名單聯絡方式" style="width:180px"><input id="b_reason" placeholder="原因，例：跑單、不付尾款" aria-label="原因" style="flex:1;min-width:180px"><button class="btn small" data-act="badd">加入黑名單</button></div></section>';
+    '<div class="row" style="gap:8px;flex-wrap:wrap;margin-top:10px"><label class="bl-f">名字<input id="b_name" style="width:140px"></label><label class="bl-f">聯絡方式（選填）<input id="b_contact" style="width:180px"></label><label class="bl-f" style="flex:1;min-width:180px">原因<input id="b_reason" placeholder="例：跑單、不付尾款"></label><button class="btn small" data-act="badd" style="align-self:flex-end">加入黑名單</button></div></section>';
 }
 function clientsView(){
   var L=clientList(),q=(window.__cq||'').toLowerCase();
   var h='<div class="row spread"><h2>客戶檔案<small>委託管理裡出現過的委託人會自動列出</small></h2><button class="btn primary" data-act="cnew">＋ 新增客戶</button></div>'+
-    '<input id="cq" placeholder="搜尋名字、聯絡方式、來源…" value="'+esc(window.__cq||'')+'" style="max-width:360px">';
+    '<input id="cq" type="search" aria-label="搜尋客戶" placeholder="搜尋名字、聯絡方式、來源…" value="'+esc(window.__cq||'')+'" style="max-width:360px">';
   L=L.filter(function(c){return !q||(c.name+c.contact+c.source+c.note).toLowerCase().indexOf(q)>=0;});
   if(!L.length)return h+'<div class="empty">還沒有客戶資料</div>'+blockView();
   h+='<div class="cgrid">';
   L.forEach(function(c){
     var O=ordersOf(c.name),spent=O.filter(function(o){return o.status!=='cancel';}).reduce(function(s,o){return s+(o.price||0);},0);
-    h+='<button type="button" class="panel ccard" data-cview="'+esc(c.name)+'"><h3>'+esc(c.name)+(blocked(c.name,c.contact)?' <span class="chip block">黑名單</span>':'')+'</h3>'+
+    h+='<button type="button" class="panel ccard" data-cview="'+esc(c.name)+'"><span class="cname">'+esc(c.name)+(blocked(c.name,c.contact)?' <span class="chip block">黑名單</span>':'')+'</span>'+
       '<div class="calc">委託 '+O.length+' 件・累計 '+money(spent)+'</div></button>';
   });
   return h+'</div>'+blockView();
@@ -857,7 +861,7 @@ function clientView(name){
 function clientModal(c){
   return '<div class="scrim" id="scrim"><form class="modal narrow" id="cform" role="dialog" aria-modal="true" aria-labelledby="ct">'+
   '<div class="row spread"><h2 id="ct">'+(c.id?'編輯客戶':'新增客戶')+'</h2><button type="button" class="btn ghost small" data-act="cclose">關閉</button></div><div class="form">'+
-  f('c_name','名字（要跟委託人欄位一樣才會對到委託）','<input id="c_name" required value="'+esc(c.name)+'">',true)+
+  f('c_name','名字<span class="req">（必填）</span>（要跟委託人欄位一樣才會對到委託）','<input id="c_name" required value="'+esc(c.name)+'">',true)+
   f('c_contact','聯絡方式','<input id="c_contact" value="'+esc(c.contact)+'" placeholder="Email、Discord、X…">',true)+
   f('c_source','客戶來源','<input id="c_source" value="'+esc(c.source)+'" placeholder="例：X、朋友介紹、展場">',true)+
   f('c_note','備註','<textarea id="c_note">'+esc(c.note)+'</textarea>',true)+
@@ -869,15 +873,18 @@ function clientModal(c){
 function render(){
   var v=view();
   var vo=viewing&&pubList().filter(function(o){return o.id===viewing;})[0];
-  var hadModal=!!root.querySelector('.modal'),ae=document.activeElement,keep=refocus||focusSel(ae);refocus=null;
+  var hadModal=!!root.querySelector('.modal'),ae=document.activeElement,keep=refocus||focusSel(ae),lost=ae&&ae!==document.body&&root.contains(ae);refocus=null;
   if(!hadModal)opener=focusSel(ae);
   root.innerHTML=shell(v==='progress'?boardView():v==='board'?adminBoard():v==='login'?loginView():v==='orders'?ordersView():v==='clients'?clientsView():v==='sched'?schedView():historyView())+(editing&&unlocked()?modal(editing):'')+(cViewing&&unlocked()?clientView(cViewing):'')+(cEditing&&unlocked()?clientModal(cEditing):'')+(vo?detailModal(vo):'');
+  document.title=(v==='progress'?'':{board:'進度看板',login:'後台登入',orders:'委託管理',history:'歷史紀錄',clients:'客戶檔案',sched:'檔期公告'}[v]+'｜')+'潔諾的委託排單';
   if(v==='login'){var p=document.getElementById('pw');if(p&&!loginBusy)p.focus();return;}
   /* 重畫整頁後把焦點放回原處：對話框打開時移進框內，關閉時回到打開它的按鈕，其他時候留在原來的按鈕上（不跳回頁首） */
   var M=root.querySelector('.modal'),tg=keep&&root.querySelector(keep);
   if(M){if(!tg||!M.contains(tg))tg=M.querySelector('input:not([type=hidden]),select,textarea')||M.querySelector('button');}
   else if(hadModal){tg=opener&&root.querySelector(opener);opener=null;}
   if(tg&&tg!==document.activeElement)tg.focus({preventScroll:!M&&!hadModal});
+  // 換分頁、登入後原本的按鈕不見了：把焦點放到新頁面的標題，不要掉回頁首
+  if(lost&&!root.contains(document.activeElement)){var hd=root.querySelector('main h2');if(hd){hd.tabIndex=-1;hd.focus({preventScroll:true});}}
 }
 var refocus=null,opener=null;
 var FOCUS_ATTRS=['data-edit','data-cview','data-cedit','data-act','data-view','data-step','data-stage','data-tog','data-pay','data-sched','data-year','data-month'];
@@ -892,7 +899,7 @@ document.addEventListener('keydown',trapTab);
 root.addEventListener('click',function(e){
   var dpo=e.target.closest('[data-dpopen]');if(dpo){if(dp&&dp.id===dpo.dataset.dpopen)dpClose();else dpShow(dpo.dataset.dpopen);return;}
   var dd=e.target.closest('[data-dpday]');if(dd&&dp){dpSet(dd.dataset.dpday);return;}
-  var dn=e.target.closest('[data-dpnav]');if(dn&&dp){dp.m+=+dn.dataset.dpnav;if(dp.m<0){dp.m=11;dp.y--;}if(dp.m>11){dp.m=0;dp.y++;}dpDraw();return;}
+  var dn=e.target.closest('[data-dpnav]');if(dn&&dp){dp.m+=+dn.dataset.dpnav;if(dp.m<0){dp.m=11;dp.y--;}if(dp.m>11){dp.m=0;dp.y++;}dpDraw('[data-dpnav="'+dn.dataset.dpnav+'"]');return;}
   if(e.target.closest('[data-dpclr]')&&dp){dpSet('');return;}
   if(e.target.closest('.dpop'))return;
   if(dp&&!e.target.classList.contains('dp'))dpClose();
@@ -977,7 +984,7 @@ root.addEventListener('submit',function(e){
     var pw=document.getElementById('pw').value;if(!pw||loginBusy)return;
     if(!(window.crypto&&crypto.subtle)){loginErr='這個瀏覽器不支援解鎖，請換一個瀏覽器開啟。';render();return;}
     loginBusy=true;loginErr='';render();var k;
-    deriveKey(pw).then(function(key){k=key;return openVault(key);}).then(function(data){S=data;KEY=k;loginBusy=false;location.hash='#board';render();ghSync();},
+    deriveKey(pw).then(function(key){k=key;return openVault(key);}).then(function(data){S=data;KEY=k;loginBusy=false;location.hash='#board';render();var hd=root.querySelector('main h2');if(hd){hd.tabIndex=-1;hd.focus();}ghSync();},
       function(){loginBusy=false;loginErr='密碼不正確，請再試一次。';render();});
     return;
   }
@@ -1024,7 +1031,8 @@ function toCSV(){
   return [head.join('\t')].concat(S.orders.map(function(o){return cols.map(function(c){var v=o[c];if(typeof v==='boolean')v=v?'是':'否';if(c==='status')v=STATUS[v];return String(v==null?'':v).replace(/[\t\n]/g,' ');}).join('\t');})).join('\n');
 }
 
-root.addEventListener('focusin',function(e){if(e.target.classList&&e.target.classList.contains('dp')&&(!dp||dp.id!==e.target.id))dpShow(e.target.id);});
+// 日曆按 📅 才打開；焦點移到日曆外面（例如 Tab 到下一格）就自動關掉，不會蓋住別的欄位
+root.addEventListener('focusin',function(e){if(dp){var w=document.getElementById(dp.id);w=w&&w.closest('.dpw');if(w&&!w.contains(e.target))dpClose();}});
 root.addEventListener('focusout',function(e){if(e.target.classList&&e.target.classList.contains('dp')){var v=normDate(e.target.value);if(v)e.target.value=v;}});
 window.addEventListener('hashchange',function(){editing=null;viewing=null;render();window.scrollTo(0,0);});
 render();
