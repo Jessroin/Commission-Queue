@@ -234,6 +234,14 @@ form[data-kind="template"] .only-normal,form:not([data-kind="template"]) .only-t
 .stagelist span.cur{background:var(--butter);border-color:var(--ink);color:var(--ink);font-weight:700}
 .login{display:flex;flex-direction:column;gap:12px;max-width:380px;margin:40px auto 0;width:100%}
 .login .err{color:var(--berry);font-size:14px;min-height:1.4em}
+/* 登入框的流光邊框：照 Magic UI 的 Shine Border 改寫成純 CSS，系統開了「減少動態效果」就停住 */
+.login{position:relative}
+.login::before{content:"";position:absolute;inset:-1.5px;border-radius:inherit;padding:3px;pointer-events:none;
+  background:radial-gradient(transparent,transparent,#A07CFE,#FE8FB5,#FFBE7B,transparent,transparent) 0 0/300% 300%;
+  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#fff 0 0) content-box exclude,linear-gradient(#fff 0 0);
+  animation:shine 14s linear infinite}
+@keyframes shine{0%{background-position:0% 0%}50%{background-position:100% 100%}to{background-position:0% 0%}}
+@media (prefers-reduced-motion:reduce){.login::before{animation:none}}
 .sched h3{margin:0 0 10px}
 .sched-row{display:flex;gap:10px;flex-wrap:wrap}
 .sched-m{display:flex;flex-direction:column;align-items:center;flex:1 1 96px;min-width:96px;padding:8px 14px;border:var(--edge);border-radius:var(--r2);line-height:1.4}
