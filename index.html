@@ -26,7 +26,7 @@ html{height:100%}
 html,body{margin:0;overflow-x:hidden}
 body{background-color:var(--paper);
   background-image:radial-gradient(rgba(255,160,185,.42) 1.5px,transparent 1.5px),radial-gradient(circle at 0 12%,rgba(191,230,247,.45),transparent 32%),radial-gradient(circle at 100% 38%,rgba(255,232,163,.45),transparent 30%),radial-gradient(circle at 0 78%,rgba(255,232,163,.35),transparent 28%),radial-gradient(circle at 100% 92%,rgba(191,230,247,.4),transparent 30%);
-  background-size:26px 26px,100% 100%,100% 100%,100% 100%,100% 100%;
+  background-size:26px 26px,100% 100%,100% 100%,100% 100%,100% 100%;background-attachment:fixed;
   color:var(--ink);font-family:var(--body);font-weight:500;font-size:16px;line-height:1.65;min-height:100%;display:flex;flex-direction:column}
 #root{flex:1;display:flex;flex-direction:column}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -256,6 +256,18 @@ form[data-kind="template"] .only-normal,form:not([data-kind="template"]) .only-t
 @keyframes qin{from{opacity:0;transform:translateY(14px)}}
 @media (prefers-reduced-motion:reduce){.btn::after{display:none}.login.shake,.enter .qcard,.enter .tile{animation:none}}
 .sched h3{margin:0 0 10px}
+/* 委託管理最上面：左邊四格數字、右邊檔期公告 */
+.ov-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:16px;align-items:stretch}
+.ov-row .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sched-adm{display:flex;flex-direction:column;gap:8px}
+.sched-adm h3{margin:0}
+.sched-adm .srow{display:flex;align-items:center;gap:6px 8px;flex-wrap:wrap}
+.sched-adm .srow b{min-width:64px}
+.sched-adm .srow input{flex:1;min-width:120px;padding:4px 10px}
+.sched-adm .inc{font-size:12px;color:var(--muted);flex-basis:100%;text-align:right;margin-top:-4px}
+@media(max-width:900px){.ov-row{grid-template-columns:1fr}}
+.plat{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ctext{overflow-wrap:anywhere}
 .sched-row{display:flex;gap:10px;flex-wrap:wrap}
 .sched-m{display:flex;flex-direction:column;align-items:center;flex:1 1 96px;min-width:96px;padding:8px 14px;border:var(--edge);border-radius:var(--r2);line-height:1.4}
 .sched-m.open{background:var(--sky-soft)}
@@ -503,13 +515,13 @@ function commit(){render();persist();}
 
 /* ---------- views ---------- */
 function view(){var h=(location.hash||'').replace('#','');
-  if(h==='board')h='orders';   // 進度看板已併進委託管理，舊連結也導過去
-  if(['board','orders','history','clients','sched'].indexOf(h)>=0)return unlocked()?h:'login';
+  if(h==='board'||h==='sched')h='orders';   // 進度看板、檔期公告已併進委託管理，舊連結也導過去
+  if(['board','orders','history','clients'].indexOf(h)>=0)return unlocked()?h:'login';
   return h==='login'&&!unlocked()?'login':'progress';}
 function shell(inner){
   var v=view();
   function tab(id,t){return '<a href="#'+id+'"'+(v===id?' aria-current="page"':'')+'>'+t+'</a>';}
-  var nav=(unlocked()?tab('progress','委託進度')+tab('orders','委託管理')+tab('history','歷史紀錄')+tab('clients','客戶檔案')+tab('sched','檔期公告')+'<a href="#progress" data-act="logout" class="lock">登出</a>':'<a class="btn small primary contact" href="https://jessroin.github.io/Jessroin-Commission-Website/" target="_blank" rel="noopener">聯絡潔諾</a><a href="#login" class="lock"'+(v==='login'?' aria-current="page"':'')+'>後台登入</a>');
+  var nav=(unlocked()?tab('progress','委託進度')+tab('orders','委託管理')+tab('history','歷史紀錄')+tab('clients','客戶檔案')+'<a href="#progress" data-act="logout" class="lock">登出</a>':'<a class="btn small primary contact" href="https://jessroin.github.io/Jessroin-Commission-Website/" target="_blank" rel="noopener">聯絡潔諾</a><a href="#login" class="lock"'+(v==='login'?' aria-current="page"':'')+'>後台登入</a>');
   return '<header class="top"><div class="top-in"><a class="brand" href="#progress">潔諾 Jessroin'+(unlocked()?'<small>後台</small>':'')+'</a>'+
     '<nav class="tabs">'+nav+'</nav>'+(unlocked()?'<span class="save" id="save" aria-live="polite">'+esc(saveState)+'</span>':'')+'</div></header><main><h1 class="sr-only">潔諾的委託排單</h1>'+syncBar()+inner+'</main>'+
     '<footer class="foot">'+(v==='progress'?'<div class="foot-note"><p><span>這裡的排單是手動更新的!</span><span>如果你已經付了訂金，但名字還沒出現在這裡，請耐心等候，我會盡快更新。</span></p></div>':'')+'<div>潔諾 Jessroin・委託進度'+(PUB.updated?'・最後更新 '+esc(PUB.updated.replace(/-/g,'/')):'')+'</div></footer>';
@@ -663,7 +675,9 @@ function ordersView(){
   if(ioOpen)h+=ioPanel();
   if(ghOpen&&STATIC)h+=ghPanel();
   var AA=S.orders.filter(function(o){return o.status==='active';}),owedSum=AA.reduce(function(s,o){return s+owed(o);},0);
-  h+='<section class="tiles">'+tile('一般委託',AA.filter(function(o){return !o.kind;}).length+' 件','進行中',true)+tile('V皮',AA.filter(function(o){return o.kind==='vtuber';}).length+' 件','進行中',true)+tile('模板',AA.filter(function(o){return o.kind==='template';}).length+' 件','進行中',true)+tile('待收款項',money(owedSum),AA.filter(function(o){return !o.balancePaid;}).length+' 件尚未付清')+'</section>'+adminBoard()+payPanel(AA);
+  h+='<section class="tiles">'+tile('一般委託',AA.filter(function(o){return !o.kind;}).length+' 件','進行中',true)+tile('V皮',AA.filter(function(o){return o.kind==='vtuber';}).length+' 件','進行中',true)+tile('模板',AA.filter(function(o){return o.kind==='template';}).length+' 件','進行中',true)+tile('待收款項',money(owedSum),AA.filter(function(o){return !o.balancePaid;}).length+' 件尚未付清')+'</section>';
+  var ti=h.lastIndexOf('<section class="tiles">');
+  h=h.slice(0,ti)+'<div class="ov-row">'+h.slice(ti)+schedPanel()+'</div>'+adminBoard()+payPanel(AA);
   h+='<h3>全部委託</h3>'+table(A,true);
   return h;
 }
@@ -842,25 +856,32 @@ function schedStrip(){
     return '<div class="sched-m '+(x.state==='full'?'full':'open')+'"><b>'+esc(ymLabel(x.ym))+'</b><span>'+(x.state==='full'?'已滿':'開放')+'</span>'+(x.note?'<small>'+esc(x.note)+'</small>':'')+'</div>';}).join('')+'</div></section>';
 }
 function monthIncome(k){var p=k.split('-'),O=S.orders.filter(function(o){return o.status!=='cancel'&&+o.year===+p[0]&&parseInt(o.slot,10)===+p[1];});return {n:O.length,sum:O.reduce(function(s,o){return s+(o.price||0);},0)};}
-function schedView(){
+function schedPanel(){
   S.schedule=S.schedule||[];
   var d=today(),rows=[];
   for(var i=0;i<6;i++){var k=ym(new Date(d.getFullYear(),d.getMonth()+i,1));rows.push(S.schedule.filter(function(x){return x.ym===k;})[0]||{ym:k,state:'hide',note:''});}
-  var h='<div class="row spread"><h2>檔期公告<small>設定後會顯示在公開的委託進度頁最上面</small></h2></div>'+
-    '<section class="panel" style="display:flex;flex-direction:column;gap:12px">';
+  var h='<section class="panel sched-adm"><div class="row spread"><h3>檔期公告</h3><small class="calc">會顯示在公開的委託進度頁最上面</small></div>';
   rows.forEach(function(r){
     function b(st,t){return '<button class="btn small'+(r.state===st?' primary':' ghost')+'" aria-pressed="'+(r.state===st)+'" data-sched="'+r.ym+'|'+st+'">'+t+'</button>';}
-    h+='<div class="row spread" style="gap:10px;flex-wrap:wrap"><b style="min-width:90px">'+esc(ymLabel(r.ym))+'</b><div class="row" style="gap:6px">'+b('open','開放')+b('full','已滿')+b('hide','不顯示')+'</div>'+
-      '<input class="schednote" data-ym="'+r.ym+'" aria-label="'+esc(ymLabel(r.ym))+' 備註" placeholder="備註（選填，例：剩 2 名）" value="'+esc(r.note||'')+'" style="flex:1;min-width:160px">'+
+    h+='<div class="srow"><b>'+esc(ymLabel(r.ym))+'</b>'+b('open','開放')+b('full','已滿')+b('hide','不顯示')+
+      '<input class="schednote" data-ym="'+r.ym+'" aria-label="'+esc(ymLabel(r.ym))+' 備註" placeholder="備註（選填）" value="'+esc(r.note||'')+'">'+
       (function(m){return '<span class="inc">'+(m.n?m.n+' 件・預估 '+money(m.sum):'還沒有委託')+'</span>';})(monthIncome(r.ym))+'</div>';
   });
   var un=S.orders.filter(function(o){return o.status==='active'&&!parseInt(o.slot,10);});
   if(un.length)h+='<div class="row spread"><b>未排月份</b><span class="inc">'+un.length+' 件・預估 '+money(un.reduce(function(s,o){return s+(o.price||0);},0))+'</span></div>';
-  return h+'</section>'+schedStrip().replace('<h3>檔期</h3>','<h3>公開頁預覽</h3>');
+  return h+'</section>';
 }
 function setSched(k,patch){S.schedule=S.schedule||[];var r=S.schedule.filter(function(x){return x.ym===k;})[0];if(!r){r={ym:k,state:'hide',note:''};S.schedule.push(r);}for(var p in patch)r[p]=patch[p];}
 
 /* ---------- 客戶小檔案：聯絡方式、來源、過去委託、取消／退款紀錄 ---------- */
+// 從聯絡方式認出平台（網址網域或關鍵字）
+var PLATS=[['Facebook',/facebook\.com|fb\.com|fb\.me|messenger\.com/i],['Instagram',/instagram\.com|instagr\.am/i],['X',/(^|\/\/|\.)(x|twitter)\.com/i],['Threads',/threads\.(net|com)/i],['Discord',/discord/i],['Plurk',/plurk\.com/i],['Pixiv',/pixiv\.net/i],['YouTube',/youtube\.com|youtu\.be/i],['LINE',/line\.me|^line[:：\s]/i],['Bluesky',/bsky\.(app|social)/i],['TikTok',/tiktok\.com/i],['Twitch',/twitch\.tv/i],['Email',/^[^\s@]+@[^\s@]+\.[^\s@]+$/]];
+function platOf(c){c=String(c||'').trim();for(var i=0;i<PLATS.length;i++)if(PLATS[i][1].test(c))return PLATS[i][0];return /^https?:/.test(c)?'網站':'';}
+console.assert(platOf('https://www.facebook.com/profile.php?id=1')==='Facebook'&&platOf('https://x.com/abc')==='X'&&platOf('a@b.com')==='Email'&&platOf('https://example.com')==='網站'&&platOf('Discord: abc')==='Discord','platOf');
+function contactHtml(c){
+  if(!c)return '';var p=platOf(c),url=/^https?:\/\//.test(c)?c:p==='Email'?'mailto:'+c:'';
+  return '<div class="plat">'+(p?'<span class="chip">'+esc(p)+'</span>':'')+(url?'<a class="btn small" href="'+esc(url)+'" target="_blank" rel="noopener">前往'+(p&&p!=='網站'?' '+esc(p):'聯絡頁')+'</a>':'<span class="ctext">'+esc(c)+'</span>')+'</div>';
+}
 function clientList(){
   S.clients=S.clients||[];
   var names={};S.clients.forEach(function(c){names[c.name]=1;});
@@ -885,7 +906,7 @@ function clientsView(){
   L.forEach(function(c){
     var O=ordersOf(c.name),spent=O.filter(function(o){return o.status!=='cancel';}).reduce(function(s,o){return s+(o.price||0);},0);
     h+='<button type="button" class="panel ccard" data-cview="'+esc(c.name)+'"><span class="cname">'+esc(c.name)+(blocked(c.name,c.contact)?' <span class="chip block">黑名單</span>':'')+'</span>'+
-      '<div class="calc">委託 '+O.length+' 件・累計 '+money(spent)+'</div></button>';
+      '<div class="calc">委託 '+O.length+' 件・累計 '+money(spent)+(platOf(c.contact)?'・'+esc(platOf(c.contact)):'')+'</div></button>';
   });
   return h+'</div>'+blockView();
 }
@@ -896,7 +917,7 @@ function clientView(name){
   return '<div class="scrim" id="scrim"><div class="modal narrow detail" role="dialog" aria-modal="true" aria-labelledby="cvt">'+
     '<div class="row spread"><h2 id="cvt">'+esc(c.name)+(blocked(c.name,c.contact)?' <span class="chip block">黑名單</span>':'')+'</h2><button type="button" class="btn ghost small" data-act="cvclose">關閉</button></div>'+
     '<div class="calc">委託 '+O.length+' 件・累計 '+money(spent)+(cancel.length?'・<b style="color:var(--berry)">取消 '+cancel.length+' 次</b>':'')+'</div>'+
-    (c.contact?'<div>聯絡：'+esc(c.contact)+'</div>':'')+
+    contactHtml(c.contact)+
     (c.source?'<div><span class="chip">來源：'+esc(c.source)+'</span></div>':'')+
     (c.note?'<div class="calc" style="white-space:pre-wrap">'+esc(c.note)+'</div>':'')+
     (O.length?'<ul class="clist">'+O.map(function(o){return '<li><span class="chip st-'+o.status+'">'+STATUS[o.status]+'</span> '+esc(o.item)+' <span class="calc">'+esc((o.orderDate||'').replace(/-/g,'/'))+' '+money(o.price)+'</span></li>';}).join('')+'</ul>':'')+
@@ -920,7 +941,7 @@ function render(){
   var vo=viewing&&pubList().filter(function(o){return o.id===viewing;})[0];
   var hadModal=!!root.querySelector('.modal'),ae=document.activeElement,keep=refocus||focusSel(ae),lost=ae&&ae!==document.body&&root.contains(ae);refocus=null;
   if(!hadModal)opener=focusSel(ae);
-  root.innerHTML=shell(v==='progress'?boardView():v==='login'?loginView():v==='orders'?ordersView():v==='clients'?clientsView():v==='sched'?schedView():historyView())+(editing&&unlocked()?modal(editing):'')+(cViewing&&unlocked()?clientView(cViewing):'')+(cEditing&&unlocked()?clientModal(cEditing):'')+(vo?detailModal(vo):'');
+  root.innerHTML=shell(v==='progress'?boardView():v==='login'?loginView():v==='orders'?ordersView():v==='clients'?clientsView():historyView())+(editing&&unlocked()?modal(editing):'')+(cViewing&&unlocked()?clientView(cViewing):'')+(cEditing&&unlocked()?clientModal(cEditing):'')+(vo?detailModal(vo):'');
   runTicks();
   if(v==='progress'&&!render.entered&&pubList().length){render.entered=1;root.classList.add('enter');setTimeout(function(){root.classList.remove('enter');},1500);}   // 公開頁第一次打開時卡片依序浮上來
   document.title=(v==='progress'?'':{login:'後台登入',orders:'委託管理',history:'歷史紀錄',clients:'客戶檔案',sched:'檔期公告'}[v]+'｜')+'潔諾的委託排單';
