@@ -395,9 +395,12 @@ function ghFetch(g,method,body){
   return fetch(ghUrl(g)+(method==='GET'?'?ref='+encodeURIComponent(g.branch||'main')+'&t='+Date.now():''),{method:method,cache:'no-store',headers:{'Authorization':'Bearer '+g.token,'Accept':'application/vnd.github+json'},body:body?JSON.stringify(body):undefined})
     .then(function(r){var ex=r.headers.get('github-authentication-token-expiration');if(ex&&S&&S.settings&&S.settings.gh&&S.settings.gh.token===g.token){var d=ex.slice(0,10);if(/^\d{4}-\d{2}-\d{2}$/.test(d))S.settings.gh.expires=d;}return r.json().catch(function(){return {};}).then(function(j){if(!r.ok)throw {status:r.status,msg:j.message||('HTTP '+r.status)};return j;});});
 }
-function ghSync(){var g=gh();if(!STATIC||!g)return;
-  ghPull(g).then(function(d){
-    if(d&&d.vault&&d.savedAt>Math.max(LOCAL_AT,FILE_AT)){VAULT=d.vault;PUB=d.pub;FILE_AT=d.savedAt;LOCAL_AT=0;return openVault(KEY).then(function(s){S=s;render();});}
+function ghSync(){var g=gh();if(!STATIC||!g)return Promise.resolve();
+  return ghPull(g).then(function(d){
+    if(d&&d.vault&&d.savedAt>Math.max(LOCAL_AT,FILE_AT)){
+      var moved=d.vault.salt!==VAULT.salt;VAULT=d.vault;PUB=d.pub;FILE_AT=d.savedAt;LOCAL_AT=0;
+      if(moved){S=null;KEY=null;editing=null;loginErr='密碼已在其他裝置更換，請用新密碼重新登入。';location.hash='#login';render();return;}   // 舊鑰匙打不開新資料
+      return openVault(KEY).then(function(s){S=s;render();});}
     if(d&&LOCAL_AT>(d.savedAt||0))persist();
   }).catch(function(e){ghErr=ghMsg(e);render();});}
 function u8b64(s){return btoa(unescape(encodeURIComponent(s)));}
@@ -427,8 +430,13 @@ function unlocked(){return !!S;}
 /* ---------- 後台加密：資料以密碼加密 (PBKDF2 + AES-GCM)，頁面原始碼裡沒有明文資料或密碼 ---------- */
 function b64(buf){var s='',a=new Uint8Array(buf);for(var i=0;i<a.length;i++)s+=String.fromCharCode(a[i]);return btoa(s);}
 function unb64(s){var b=atob(s),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a;}
-function deriveKey(pw){return crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']).then(function(base){
-  return crypto.subtle.deriveKey({name:'PBKDF2',salt:unb64(VAULT.salt),iterations:VAULT.iter,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);});}
+/* data.js 是公開檔案，別人可以拿回去一直猜密碼；次數越高，每猜一次越慢（OWASP 建議 PBKDF2-SHA256 至少 60 萬次） */
+var MIN_ITER=600000, MIN_PW=12;
+function deriveKey(pw,v){v=v||VAULT;return crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']).then(function(base){
+  return crypto.subtle.deriveKey({name:'PBKDF2',salt:unb64(v.salt),iterations:v.iter,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);});}
+/* 用新的鹽和足夠的次數重新產生鑰匙，存檔時整份資料會用新鑰匙重新加密 */
+function rekey(pw){var v={v:1,iter:MIN_ITER,salt:b64(crypto.getRandomValues(new Uint8Array(16))),iv:VAULT.iv,ct:VAULT.ct};
+  return deriveKey(pw,v).then(function(k){VAULT=v;KEY=k;persist();});}
 function normalize(d){(d.orders||[]).forEach(function(o){if(o.kind==='template'&&(o.stages.length!==1||o.stages[0]!=='完')){var fin=o.status==='done'||o.done.indexOf('完')>=0;o.stages=['完'];o.done=fin?['完']:[];}});return d;}
 function openVault(key){return crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(VAULT.iv)},key,unb64(VAULT.ct)).then(function(buf){return normalize(JSON.parse(new TextDecoder().decode(buf)));});}
 function sealVault(){var iv=crypto.getRandomValues(new Uint8Array(12));
@@ -671,9 +679,10 @@ function payPanel(A){
 function ordersView(){
   var A=S.orders.filter(function(o){return o.status==='active'||o.status==='paused';}).sort(byDue);
   var h='<div class="row spread"><h2>委託管理<small>進行中與暫停的委託，完成後會移到歷史紀錄</small></h2><div class="row">'+
-    (STATIC?'<button class="btn ghost" data-act="gh">GitHub 設定</button>':'')+'<button class="btn ghost" data-act="io">備份／匯入</button><button class="btn primary" data-act="new">＋ 新增委託</button></div></div>';
+    (STATIC?'<button class="btn ghost" data-act="gh">GitHub 設定</button>':'')+'<button class="btn ghost" data-act="pw">更換密碼</button><button class="btn ghost" data-act="io">備份／匯入</button><button class="btn primary" data-act="new">＋ 新增委託</button></div></div>';
   if(ioOpen)h+=ioPanel();
   if(ghOpen&&STATIC)h+=ghPanel();
+  if(pwOpen)h+=pwPanel();
   var AA=S.orders.filter(function(o){return o.status==='active';}),owedSum=AA.reduce(function(s,o){return s+owed(o);},0);
   h+='<section class="tiles">'+tile('一般委託',AA.filter(function(o){return !o.kind;}).length+' 件','進行中',true)+tile('V皮',AA.filter(function(o){return o.kind==='vtuber';}).length+' 件','進行中',true)+tile('模板',AA.filter(function(o){return o.kind==='template';}).length+' 件','進行中',true)+tile('待收款項',money(owedSum),AA.filter(function(o){return !o.balancePaid;}).length+' 件尚未付清')+'</section>';
   var ti=h.lastIndexOf('<section class="tiles">');
@@ -698,6 +707,14 @@ function table(list,manage){
   });
   return h+'</tbody></table></div>';
 }
+var pwOpen=false,pwMsg='';
+function pwPanel(){
+  return '<form class="panel" id="pwform" style="display:flex;flex-direction:column;gap:12px"><h3>更換後台密碼</h3>'+
+  '<p class="calc" style="margin:0">建議 16 個字以上，或用 4 個以上不相關的詞組成一句，不要跟其他網站共用。換完之後也請到 GitHub 換一把新的權杖（舊版 data.js 留在 GitHub 歷史紀錄裡，仍是用舊密碼加密）。</p>'+
+  '<div class="form">'+f('pw-cur','目前的密碼','<input id="pw-cur" type="password" autocomplete="current-password" required>')+
+  f('pw-new','新密碼（至少 '+MIN_PW+' 個字）','<input id="pw-new" type="password" autocomplete="new-password" minlength="'+MIN_PW+'" required>')+
+  f('pw-new2','再輸入一次新密碼','<input id="pw-new2" type="password" autocomplete="new-password" required>')+'</div>'+
+  '<div class="row"><button class="btn primary" type="submit">更換密碼</button><span class="calc" id="pwmsg" role="status">'+esc(pwMsg)+'</span></div></form>';}
 function ioPanel(){
   return '<section class="panel" style="display:flex;flex-direction:column;gap:10px"><h3>備份／匯入</h3>'+
   '<p class="notice" style="margin:0">「複製備份」會把全部委託資料（JSON）複製到剪貼簿，可貼到記事本保存。要還原時，把備份貼進下面的欄位按「匯入並取代」。</p>'+
@@ -995,6 +1012,7 @@ root.addEventListener('click',function(e){
   if(d.cedit){cViewing=null;var ce=d.cedit;cEditing=ce.indexOf('new:')===0?{id:'',name:ce.slice(4),contact:(ordersOf(ce.slice(4)).filter(function(o){return o.contact;})[0]||{}).contact||'',source:'',note:'',refunds:''}:JSON.parse(JSON.stringify(S.clients.filter(function(c){return c.id===ce;})[0]));render();return;}
   switch(d.act){
     case 'dl':downloadData();break;
+    case 'pw':pwOpen=!pwOpen;pwMsg='';render();break;
     case 'gh':ghOpen=!ghOpen;ghState='';if(ghOpen&&view()!=='orders'){location.hash='#orders';}render();break;
     case 'ghretry':ghErr='';persist();render();break;
     case 'ghoff':S.settings=S.settings||{};delete S.settings.gh;ghOpen=false;commit();break;
@@ -1052,11 +1070,23 @@ root.addEventListener('submit',function(e){
     var pw=document.getElementById('pw').value;if(!pw||loginBusy)return;
     if(!(window.crypto&&crypto.subtle)){loginErr='這個瀏覽器不支援解鎖，請換一個瀏覽器開啟。';render();return;}
     loginBusy=true;loginErr='';render();var k;
-    deriveKey(pw).then(function(key){k=key;return openVault(key);}).then(function(data){S=data;KEY=k;loginBusy=false;location.hash='#orders';render();var hd=root.querySelector('main h2');if(hd){hd.tabIndex=-1;hd.focus();}ghSync();},
+    deriveKey(pw).then(function(key){k=key;return openVault(key);}).then(function(data){S=data;KEY=k;loginBusy=false;location.hash='#orders';render();var hd=root.querySelector('main h2');if(hd){hd.tabIndex=-1;hd.focus();}
+      ghSync().then(function(){if(S&&(VAULT.iter||0)<MIN_ITER)return rekey(pw).then(function(){markSave('已提高加密強度');});}).catch(function(){});},
       function(){loginBusy=false;loginErr='密碼不正確，請再試一次。';render();var lf=document.getElementById('loginform');if(lf)lf.classList.add('shake');});
     return;
   }
   if(!unlocked())return;
+  if(e.target.id==='pwform'){
+    var cur=document.getElementById('pw-cur').value,np=document.getElementById('pw-new').value,np2=document.getElementById('pw-new2').value,pm=document.getElementById('pwmsg');
+    if(Array.from(np).length<MIN_PW){pm.textContent='新密碼至少要 '+MIN_PW+' 個字。';return;}
+    if(np!==np2){pm.textContent='兩次輸入的新密碼不一樣。';return;}
+    if(np===cur){pm.textContent='新密碼不能跟目前的一樣。';return;}
+    pm.textContent='確認中…';
+    deriveKey(cur).then(openVault).then(function(){return rekey(np);},function(){throw 'bad';})
+      .then(function(){pwOpen=false;pwMsg='';render();markSave('密碼已更換，'+(gh()?'更新到 GitHub…':'請記得下載 data.js'));},
+        function(x){pm.textContent=x==='bad'?'目前的密碼不正確。':'更換失敗，請再試一次。';});
+    return;
+  }
   if(e.target.id==='cform'){
     var v=function(id){return document.getElementById(id).value.trim();};
     var c={id:cEditing.id||'c'+Date.now().toString(36),name:v('c_name'),contact:v('c_contact'),source:v('c_source'),note:v('c_note'),refunds:v('c_refunds')};
